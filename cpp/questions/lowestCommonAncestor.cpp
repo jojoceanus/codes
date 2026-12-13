@@ -1,3 +1,5 @@
+#include <bits/stdc++.h>
+
 struct TreeNode {
     int val;
     TreeNode *left;
@@ -11,8 +13,8 @@ public:
         if (root==nullptr || root==p || root==q) {
             return root;
         }
-        TreeNode* l = lowestCommonAncestor(root->left, p, q);
-        TreeNode* r = lowestCommonAncestor(root->right, p, q);
+        auto l = lowestCommonAncestor(root->left, p, q);
+        auto r = lowestCommonAncestor(root->right, p, q);
         if (l && r) {
             return root;
         }
