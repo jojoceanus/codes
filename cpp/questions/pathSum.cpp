@@ -1,5 +1,4 @@
-#include <functional>
-#include <vector>
+#include <bits/stdc++.h>
 
 struct TreeNode {
     int val;
@@ -13,24 +12,26 @@ struct TreeNode {
 class Solution {
 public:
     int pathSum(TreeNode* root, int targetSum) {
-        std::vector<long long> ps = {0};
         int ans = 0;
-        std::function<void(TreeNode*)> pS = [&](TreeNode* n) -> void {
+        std::vector<long long> ps{0};
+        std::function<void(TreeNode*)> dfs;
+        dfs = [&targetSum, &ans, &ps, &dfs](TreeNode* n) -> void {
             if (n == nullptr) {
                 return;
-            }
-            long long sps = ps.back() + n->val - targetSum;
-            for (int i=0; i<ps.size(); ++i) {
-                if (sps == ps[i]) {
+            } 
+            long long cv = ps.back() + n->val;
+            long long tv = cv - targetSum;
+            for (const auto s: ps) {
+                if (s == tv) {
                     ++ans;
                 }
             }
-            ps.push_back(sps+targetSum);
-            pS(n->left);
-            pS(n->right);
+            ps.push_back(cv);
+            dfs(n->left);
+            dfs(n->right);
             ps.pop_back();
         };
-        pS(root);
+        dfs(root);
         return ans;
     }
 };
