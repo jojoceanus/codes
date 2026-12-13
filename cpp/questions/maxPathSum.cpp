@@ -1,5 +1,4 @@
 #include <bits/stdc++.h>
-#include <functional>
 
 struct TreeNode {
     int val;
@@ -14,16 +13,17 @@ class Solution {
 public:
     int maxPathSum(TreeNode* root) {
         int ans = INT_MIN;
-        std::function<int(TreeNode*)> mp = [&](TreeNode* n) -> int {
+        std::function<int(TreeNode*)> dfs;
+        dfs = [&dfs, &ans](TreeNode* n) -> int {
             if (n == nullptr) {
                 return 0;
             }
-            int l = std::max(mp(n->left), 0);
-            int r = std::max(mp(n->right), 0);
-            ans = std::max(ans, n->val+l+r);
-            return n->val+std::max(l, r);
+            int l = std::max(0, dfs(n->left));
+            int r = std::max(0, dfs(n->right));
+            ans = std::max(ans, l+r+n->val);
+            return std::max(l, r) + n->val;
         };
-        mp(root);
+        dfs(root);
         return ans;
     }
 };
