@@ -1,4 +1,4 @@
-#include <functional>
+#include <bits/stdc++.h>
 
 struct TreeNode {
     int val;
@@ -12,19 +12,19 @@ struct TreeNode {
 class Solution {
 public:
     int kthSmallest(TreeNode* root, int k) {
-        int ans;
-        std::function<void(TreeNode*)> io = [&](TreeNode* n) -> void {
-            if (n == nullptr) {
+        int ans = 0;
+        std::function<void(TreeNode*)> dfs;
+        dfs = [&dfs, &ans, &k](TreeNode* n) -> void {
+            if (n == nullptr || k < 0) {
                 return;
             }
-            io(n->left);
+            dfs(n->left);
             if (--k == 0) {
                 ans = n->val;
-                return;
             }
-            io(n->right);
+            dfs(n->right);
         };
-        io(root);
+        dfs(root);
         return ans;
     }
 };
