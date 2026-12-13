@@ -15,17 +15,24 @@ class Solution {
 public:
     vector<int> rightSideView(TreeNode* root) {
         std::vector<int> ans;
-        std::function<void(TreeNode*, int)> io = [&](TreeNode* n, int d) -> void {
-            if (n == nullptr) {
-                return;
+        if (root == nullptr) {
+            return ans;
+        }
+        std::deque<TreeNode*> level{root};
+        while (!level.empty()) {
+            ans.push_back(level.back()->val);
+            int nn = level.size();
+            while (nn--) {
+                TreeNode* cn = level.front();
+                level.pop_front();
+                if (cn->left) {
+                    level.push_back(cn->left);
+                }
+                if (cn->right) {
+                    level.push_back(cn->right);
+                }
             }
-            if (d > ans.size()) {
-                ans.push_back(n->val);
-            }
-            io(n->right, d+1);
-            io(n->left, d+1);
-        };
-        io(root, 1);
+        }
         return ans;
     }
 };
