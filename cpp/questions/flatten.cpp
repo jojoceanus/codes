@@ -1,4 +1,4 @@
-#include <functional>
+#include <bits/stdc++.h>
 
 struct TreeNode {
     int val;
@@ -12,21 +12,27 @@ struct TreeNode {
 class Solution {
 public:
     void flatten(TreeNode* root) {
-        std::function<TreeNode*(TreeNode*)> io = [&](TreeNode* n) -> TreeNode* {
+        std::function<TreeNode*(TreeNode*)> dfs;
+        dfs = [&dfs](TreeNode* n) -> TreeNode* {
             if (n == nullptr) {
                 return nullptr;
             }
-            TreeNode* rn = n->right;
-            TreeNode* le = io(n->left);
-            if (le == nullptr) {
-                le = n;
+            TreeNode* ct = n;
+            TreeNode* l = n->left;
+            TreeNode* r = n->right;
+            TreeNode* lt = dfs(l);
+            if (lt) {
+                ct->left = nullptr;
+                ct->right = l;
+                ct = lt;
             }
-            n->right = n->left;
-            n->left = nullptr;
-            TreeNode* re = io(rn);
-            le->right = rn;
-            return re ? re : le;
+            TreeNode* rt = dfs(r);
+            if (rt) {
+                ct->right = r;
+                ct = rt;
+            }
+            return ct;
         };
-        io(root);
+        dfs(root);
     }
 };
