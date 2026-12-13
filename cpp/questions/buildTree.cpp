@@ -1,6 +1,4 @@
-#include <functional>
-#include <unordered_map>
-#include <vector>
+#include <bits/stdc++.h>
 
 using namespace std;
 
@@ -16,19 +14,23 @@ struct TreeNode {
 class Solution {
 public:
     TreeNode* buildTree(vector<int>& preorder, vector<int>& inorder) {
-        int pp = 0;
-        std::unordered_map<int, int> ihm;
-        for (int p=0; p<inorder.size(); ++p) {
-            ihm[inorder[p]] = p;
-        }
-        std::function<TreeNode*(int, int)> bt = [&](int il, int ir) -> TreeNode* {
-            int nv = preorder[pp++];
-            TreeNode* tn = new TreeNode(nv);
-            int ip = ihm[nv];
-            tn->left = ip==il ? nullptr : bt(il, ip-1);
-            tn->right = ip==ir ? nullptr : bt(ip+1, ir);
-            return tn;
+        std::function<TreeNode*(int, int, int)> bfs;
+        bfs = [&preorder, &inorder, &bfs](int p, int il, int ir) -> TreeNode* {
+            if (il > ir) {
+                return nullptr;
+            }
+            int nv = preorder[p];
+            TreeNode* cn = new TreeNode(nv);
+            int i = il;
+            for (; i<ir; ++i) {
+                if (inorder[i] == nv) {
+                    break;
+                }
+            }
+            cn->left = bfs(p+1, il, i-1);
+            cn->right = bfs(p+i-il+1, i+1, ir);
+            return cn;
         };
-        return bt(0, inorder.size()-1);
+        return bfs(0, 0, inorder.size()-1);
     }
 };
