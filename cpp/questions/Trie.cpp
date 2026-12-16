@@ -2,58 +2,50 @@
 
 using namespace std;
 
+struct TrieNode {
+    std::array<TrieNode*, 26> childs{};
+    bool isEnd = false;
+};
+
 class Trie {
 private:
-    struct TNode {
-        std::vector<TNode*> child;
-        bool is_end;
-
-        TNode() {
-            child.resize(26);
-            is_end = false;
-        }
-    };
-
-    TNode* root;
+    TrieNode* trieRoot;
 
 public:
     Trie() {
-        root = new TNode();     
-    }
-
-    TNode* _toEnd(string& s) {
-        TNode* cur = root;
-        for (char c: s) {
-            TNode* nn = cur->child[c-'a'];
-            if (nn == nullptr) {
-                return nullptr;
-            }
-            cur = nn;
-        }
-        return cur;
+        trieRoot = new TrieNode();
     }
     
     void insert(string word) {
-        TNode* cur = root;
-        for (char c: word) {
-            if (cur->child[c-'a'] == nullptr) {
-                cur->child[c-'a'] = new TNode();
+        TrieNode* cn = trieRoot;
+        for (const auto c: word) {
+            if (cn->childs[c-'a'] == nullptr) {
+                cn->childs[c-'a'] = new TrieNode();
             }
-            cur = cur->child[c-'a'];
+            cn = cn->childs[c-'a'];
         }
-        cur->is_end = true;
+        cn->isEnd = true;
     }
     
     bool search(string word) {
-        TNode* en = _toEnd(word);
-        if (en == nullptr) {
-            return false;
+        TrieNode* cn = trieRoot;
+        for (const auto c: word) {
+            if (cn->childs[c-'a'] == nullptr) {
+                return false;
+            }
+            cn = cn->childs[c-'a'];
         }
-        return en->is_end;
+        return cn->isEnd;
     }
     
     bool startsWith(string prefix) {
-        TNode* en = _toEnd(prefix);
-        return en ? true : false;
+        TrieNode* cn = trieRoot;
+        for (const auto c: prefix) {
+            if (cn->childs[c-'a'] == nullptr) {
+                return false;
+            }
+            cn = cn->childs[c-'a'];
+        }
+        return true;
     }
 };
