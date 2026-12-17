@@ -4,24 +4,26 @@ using namespace std;
 
 class Solution {
 private:
-    static constexpr const char* kc[8] = {"abc", "def", "ghi", "jkl", "mno", "pqrs", "tuv", "wxyz"};
+    static constexpr std::string kcs[10] = {"", "", "abc", "def", "ghi", "jkl", "mno", "pqrs", "tuv", "wxyz"};
 public:
     vector<string> letterCombinations(string digits) {
         int ds = digits.size();
-        std::string tmp;
-        tmp.resize(ds);
         std::vector<std::string> ans;
-        std::function<void(int)> bs = [&](int p) -> void {
-            if (p == ds) {
-                ans.push_back(tmp);
+        std::string ts = "";
+        std::function<void(int p)> dfs;
+        dfs = [&dfs, &digits, &ans, &ts, &ds](int p) -> void {
+            if (p >= ds) {
+                ans.push_back(ts);
                 return;
             }
-            for (const auto c: std::string(kc[digits[p]-'2'])) {
-                tmp[p] = c;
-                bs(p+1);
+            const auto& cc = kcs[digits[p]-'0'];
+            for (const auto c: cc) {
+                ts.push_back(c);
+                dfs(p+1);
+                ts.pop_back();
             }
         };
-        bs(0);
+        dfs(0);
         return ans;
     }
 };
