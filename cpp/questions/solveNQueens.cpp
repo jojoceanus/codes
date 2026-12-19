@@ -6,30 +6,33 @@ class Solution {
 public:
     vector<vector<string>> solveNQueens(int n) {
         std::vector<std::vector<std::string>> ans;
-        std::vector<std::string> tmp(n, std::string(n, '.'));
-        std::vector<bool> cp(n, false);
-        std::vector<bool> ml(2*n-1, false);
-        std::vector<bool> pl(2*n-1, false);
-        std::function<void(int)> bt = [&](int r) -> void {
+        std::vector<bool> colf(n, false);
+        std::vector<bool> lurd(2*n-1, false);
+        std::vector<bool> ldru(2*n-1, false);
+        std::function<void(int)> dfs;
+        std::vector<std::string> tp;
+        const std::string rt = std::string(n, '.');
+        dfs = [&dfs, &ans, &colf, &lurd, &ldru, &n, &tp, &rt](int r) -> void {
             if (r == n) {
-                ans.emplace_back(tmp);
-                return;
+                ans.push_back(tp);
             }
             for (int c=0; c<n; ++c) {
-                if (!cp[c] && !ml[r-c+n-1] && !pl[r+c]) {
-                    tmp[r][c] = 'Q';
-                    cp[c] = true;
-                    ml[r-c+n-1] = true;
-                    pl[r+c] = true;
-                    bt(r+1);
-                    cp[c] = false;
-                    ml[r-c+n-1] = false;
-                    pl[r+c] = false;
-                    tmp[r][c] = '.';
+                if (!colf[c] && !lurd[c-r+n-1] && !ldru[r+c]) {
+                    colf[c] = true;
+                    lurd[c-r+n-1] = true;
+                    ldru[r+c] = true;
+                    auto ct = rt;
+                    ct[c] = 'Q';
+                    tp.push_back(ct);
+                    dfs(r+1);
+                    colf[c] = false;
+                    lurd[c-r+n-1] = false;
+                    ldru[r+c] = false;
+                    tp.pop_back();
                 }
             }
         };
-        bt(0);
+        dfs(0);
         return ans;
     }
 };
