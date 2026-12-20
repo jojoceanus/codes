@@ -9,10 +9,11 @@ public:
         int r = nums.size() - 1;
         while (l < r) {
             int m = (l + r) / 2;
-            if (nums[m] == target) {
+            int mv = nums[m];
+            if (mv == target) {
                 return m;
-            } else if (nums[m] > target) {
-                if (nums[m]>=nums[l] && nums[l]>target) {
+            } else if (mv > target) {
+                if (nums[m]>nums[r] && nums[l]>target) {
                     l = m + 1;
                 } else {
                     r = m - 1;
@@ -25,6 +26,6 @@ public:
                 }
             }
         }
-        return nums[l]==target ? l : -1;
+        return nums[l] == target ? l : -1;
     }
 };
