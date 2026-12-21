@@ -4,16 +4,18 @@ using namespace std;
 
 class MinStack {
 private:
-    std::stack<std::pair<int ,int>> st;
+    struct StackElement {
+        int v;
+        int m;
+    };
+
+    std::stack<StackElement> st;
+
 public:
     MinStack() {}
     
     void push(int value) {
-        int cm = value;
-        if (!st.empty()) {
-            cm = std::min(cm, st.top().second);
-        }
-        st.emplace(value, cm);
+        st.push(StackElement{value, std::min(st.empty()?INT_MAX:st.top().m, value)});
     }
     
     void pop() {
@@ -21,10 +23,10 @@ public:
     }
     
     int top() {
-        return st.top().first; 
+        return st.top().v; 
     }
     
     int getMin() {
-        return st.top().second; 
+        return st.top().m; 
     }
 };
