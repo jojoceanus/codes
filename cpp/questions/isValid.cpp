@@ -8,18 +8,17 @@ private:
 public:
     bool isValid(string s) {
         std::stack<char> st;
-        st.push(0);
-        for (const auto& c: s) {
+        for (const auto c: s) {
             if (c=='(' || c=='[' || c=='{') {
                 st.push(c);
             } else {
-                if (st.top() == hm[c]) {
+                if (!st.empty() && hm[c] == st.top()) {
                     st.pop();
                 } else {
                     return false;
                 }
             }
         }
-        return st.top()==0;
+        return st.empty();
     }
 };
