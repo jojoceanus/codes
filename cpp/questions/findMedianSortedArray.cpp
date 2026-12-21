@@ -5,41 +5,34 @@ using namespace std;
 class Solution {
 public:
     double findMedianSortedArrays(vector<int>& nums1, vector<int>& nums2) {
-        int p1 = 0;
-        int p2 = 0;
-        int s1 = nums1.size();
-        int s2 = nums2.size();
-        int fs = s1 + s2;
-        int hs = (s1 + s2 + 1) / 2;
-        int sn = hs + 1;
-        while (sn > 1) {
-            if (p1 == s1) {
-                p2 = hs - s1;
-                break;
-            } else if (p2 == s2) {
-                p1 = hs - s2;
-                break;
-            }
-            int cp = sn >> 1;
-            int n1 = p1 + cp;
-            int n2 = p2 + cp;
-            n1 = min(n1, s1);
-            n2 = min(n2, s2);
-            if (nums1[n1-1] > nums2[n2-1]) {
-                p2 = n2;
-            } else {
-                p1 = n1;
-            }
-            sn -= cp;
+        if (nums1.size() > nums2.size()) {
+            std::swap(nums1, nums2);
         }
-        int l1 = p1>0 ? nums1[p1-1] : INT_MIN;
-        int l2 = p2>0 ? nums2[p2-1] : INT_MIN;
-        int r1 = p1<s1 ? nums1[p1] : INT_MAX;
-        int r2 = p2<s2 ? nums2[p2] : INT_MAX;
-        if (fs % 2) {
-            return max(l1, l2);
-        } else {
-            return (max(l1, l2) + min(r1, r2)) / 2.0;
+        int ns1 = nums1.size();
+        int ns2 = nums2.size();
+        int nsa = ns1 + ns2;
+        int sn = nsa / 2;
+        int l = 0;
+        int u = ns1;
+        while (1) {
+            int m = (l + u) / 2;
+            int l1 = m==0 ? INT_MIN : nums1[m-1];
+            int l2 = sn==m ? INT_MIN : nums2[sn-m-1];
+            int r1 = m==ns1 ? INT_MAX : nums1[m];
+            int r2 = sn-m==ns2 ? INT_MAX : nums2[sn-m];
+            int rm = std::min(r1, r2);
+            int lm = std::max(l1, l2);
+            if (rm >= lm) {
+                if (nsa % 2) {
+                    return rm;
+                } else {
+                    return (lm+rm) / 2.0;
+                }
+            } else if (r1 < l2) {
+                l = m + 1;
+            } else {
+                u = m - 1;
+            }
         }
     }
 };
