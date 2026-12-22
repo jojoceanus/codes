@@ -7,14 +7,14 @@ public:
     vector<int> dailyTemperatures(vector<int>& temperatures) {
         int ts = temperatures.size();
         std::vector<int> ans(ts, 0);
-        std::stack<std::pair<int, int>> st;
-        for (int p=0; p<ts; ++p) {
-            const int ct = temperatures[p];
-            while (!st.empty() && ct>st.top().first) {
-                ans[st.top().second] = p - st.top().second;
-                st.pop();
+        std::stack<int> stp;
+        for (int i=0; i<ts; ++i) {
+            int ct = temperatures[i];
+            while (!stp.empty() && ct>temperatures[stp.top()]) {
+                ans[stp.top()] = i - stp.top();
+                stp.pop();
             }
-            st.emplace(ct, p);
+            stp.push(i);
         }
         return ans;
     }
