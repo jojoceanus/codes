@@ -11,29 +11,34 @@ public:
     MedianFinder() {}
     
     void addNum(int num) {
-        if (lq.size() <= gq.size()) {
-            lq.push(num);
+        int gs = gq.size();
+        int ls = lq.size();
+        if (gs > ls) {
+            if (gq.top() < num) {
+                lq.push(gq.top());
+                gq.pop();
+                gq.push(num);
+            } else {
+                lq.push(num);
+            }
         } else {
-            gq.push(num);
-        }
-        if (lq.empty() || gq.empty()) {
-            return;
-        }
-        while (lq.top() > gq.top()) {
-            int lt = lq.top();
-            int gt = gq.top();
-            lq.pop();
-            gq.pop();
-            lq.push(gt);
-            gq.push(lt);
+            if (!lq.empty() && lq.top() > num) {
+                gq.push(lq.top());
+                lq.pop();
+                lq.push(num);
+            } else {
+                gq.push(num);
+            }
         }
     }
     
     double findMedian() {
-        if (lq.size() == gq.size()) {
-            return (lq.top()+gq.top()) / 2.0;
+        int gs = gq.size();
+        int ls = lq.size();
+        if (gs == ls) {
+            return (gq.top() + lq.top()) / 2.0;
         } else {
-            return static_cast<double>(lq.top());
+            return gs > ls ? gq.top() : lq.top();
         }
     }
 };
