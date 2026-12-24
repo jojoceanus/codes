@@ -6,18 +6,18 @@ class Solution {
 public:
     int jump(vector<int>& nums) {
         int ns = nums.size();
-        int r = 0;
-        int l = 0;
-        int s = 0;
-        while (l <= r) {
-            if (r >= ns-1) {
-                return s;
+        int mp = 0;
+        int step = 0;
+        int p = 0;
+        while (p <= mp) {
+            if (mp >= ns-1) {
+                return step;
             }
-            int cr = r;
-            for (; l<=cr; ++l) {
-                r = std::max(r, nums[l]+l);
+            int csp = mp;
+            for (; p<=csp; ++p) {
+                mp = std::max(mp, p+nums[p]);
             }
-            ++s;
+            ++step;
         }
         return -1;
     }
