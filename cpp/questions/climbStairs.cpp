@@ -3,20 +3,16 @@
 using namespace std;
 
 class Solution {
-private:
-    std::vector<int> cc;
 public:
     int climbStairs(int n) {
-        if (cc.size() < n+1) {
-            cc.resize(n+1, -1);
+        int pp = 0;
+        int p = 0;
+        int c = 1;
+        for (int i=1; i<=n; ++i) {
+            pp = p;
+            p = c;
+            c = pp + p;
         }
-        if (cc[n] == -1) {
-            if (n <= 1) {
-                cc[n] = 1;
-            } else {
-                cc[n] = climbStairs(n-1) + climbStairs(n-2);
-            }
-        }
-        return cc[n];
+        return c;
     }
 };
