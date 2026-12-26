@@ -6,19 +6,23 @@ class Solution {
 public:
     vector<int> partitionLabels(string s) {
         int ss = s.size();
-        int fp[26] = {-1};
         std::vector<int> ans;
+        std::vector<int> cp(26, -1);
         for (int i=0; i<ss; ++i) {
-            fp[s[i]-'a'] = i;
+            int p = s[i] - 'a';
+            cp[p] = std::max(i, cp[p]);
         }
-        int cs = 0;
-        while (cs < ss) {
-            int ce = fp[s[cs]-'a'];
-            for (int j=cs; j<ce+1; ++j) {
-                ce = std::max(ce, fp[s[j]-'a']);
-            }
-            ans.push_back(ce-cs+1);
-            cs = ce + 1;
+        int pp = -1;
+        int p = 0;
+        int mp = 0;
+        while (p < ss) {
+            int ck = s[p] - 'a';
+            mp = std::max(mp, cp[ck]);
+            if (p == mp) {
+                ans.push_back(p-pp);
+                pp = p;
+            } 
+            ++p;
         }
         return ans;
     }
