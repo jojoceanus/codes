@@ -6,12 +6,12 @@ class Solution {
 public:
     int rob(vector<int>& nums) {
         int ns = nums.size();
-        std::array<int, 2> dp = {0, 0};
-        for (const auto& n: nums) {
-            int cr = dp[0] + n;
-            dp[0] = std::max(dp[0], dp[1]);
-            dp[1] = std::max(cr, dp[1]);
+        int rm[2] = {0, 0};
+        for (int i=0; i<ns; ++i) {
+            int nr = rm[0];
+            rm[0] = std::max(rm[0], rm[1]);
+            rm[1] = nr + nums[i];
         }
-        return std::max(dp[0], dp[1]);
+        return std::max(rm[0], rm[1]);
     }
 };
