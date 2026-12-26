@@ -5,16 +5,20 @@ using namespace std;
 class Solution {
 public:
     vector<vector<int>> generate(int numRows) {
-        std::vector<std::vector<int>> ans;        
-        ans.reserve(numRows);
-        ans.emplace_back(1, 1);
+        if (numRows < 1) {
+            return {};
+        }
+        std::vector<std::vector<int>> ans{{1}};
         for (int i=1; i<numRows; ++i) {
-            const auto& pr = ans[i-1];
-            std::vector<int> cr(i+1, 1);
-            for (int j=1; j<i; ++j) {
-                cr[j] = pr[j-1] + pr[j];
+            const auto& pv = ans.back();
+            int pvs = pv.size();
+            std::vector<int> cv(pvs+1);
+            for (int j=1; j<pvs; ++j) {
+                cv[j] = pv[j] + pv[j-1];
             }
-            ans.emplace_back(cr);
+            cv.front() = 1;
+            cv.back() = 1;
+            ans.push_back(cv);
         }
         return ans;
     }
